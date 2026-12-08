@@ -1,7 +1,7 @@
 const siteConfig = {
-  storageAvailabilityStatus: 'full', // change to: 'available' or 'full'
+  storageAvailabilityStatus: 'available', // change to: 'available' or 'full'
   parkingAvailabilityStatus: 'available', // change to: 'available' or 'full'
-  availableUnitsCount: 0,
+  availableUnitsCount: 1,
   availableParkingCount: 10,
   tenantCloudUrl: '#', // paste your TenantCloud booking link here later
 };
@@ -33,7 +33,7 @@ function applyAvailability() {
   ].filter(Boolean);
 
   const getSummaryHeading = () => {
-    if (storageAvailable && parkingAvailable) return 'Units and Parking Available';
+    if (storageAvailable && parkingAvailable) return siteConfig.availableUnitsCount === 1 ? '1 Storage Unit Available' : 'Units and Parking Available';
     if (storageAvailable && !parkingAvailable) return 'Storage Units Available';
     if (!storageAvailable && parkingAvailable) return 'Parking Available Now';
     return 'Currently Full';
@@ -41,7 +41,7 @@ function applyAvailability() {
 
   const getSummarySubtext = () => {
     if (storageAvailable && parkingAvailable) {
-      return 'Storage units and parking spaces are available now. Call or text 208-650-8712 to rent quickly.';
+      return '10×20 storage and parking are available now. Call or text 208-650-8712 to rent.';
     }
     if (storageAvailable && !parkingAvailable) {
       return 'Storage units are available now. Parking is currently full.';
@@ -54,7 +54,7 @@ function applyAvailability() {
 
   const getAvailabilityMessage = () => {
     if (storageAvailable && parkingAvailable) {
-      return `We currently have ${siteConfig.availableUnitsCount || 'some'} storage unit${siteConfig.availableUnitsCount === 1 ? '' : 's'} available and ${siteConfig.availableParkingCount || 'some'} parking space${siteConfig.availableParkingCount === 1 ? '' : 's'} available. Call, text, or rent online now.`;
+      return `We currently have ${siteConfig.availableUnitsCount || 'some'} storage unit${siteConfig.availableUnitsCount === 1 ? '' : 's'} available and ${siteConfig.availableParkingCount || 'some'} parking space${siteConfig.availableParkingCount === 1 ? '' : 's'} available. Call or text 208-650-8712 to rent.`;
     }
     if (storageAvailable && !parkingAvailable) {
       return `We currently have ${siteConfig.availableUnitsCount || 'some'} storage unit${siteConfig.availableUnitsCount === 1 ? '' : 's'} available. Parking is currently full. Call or text now to rent quickly.`;
