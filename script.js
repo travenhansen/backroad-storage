@@ -114,6 +114,27 @@ function applyAvailability() {
 
   const contactView = getContactView();
 
+  if (storageAvailable && parkingAvailable) {
+    document.querySelectorAll('.site-nav a').forEach(link => {
+      if (link.textContent.trim() === 'Contact / Waitlist') link.textContent = 'Contact';
+    });
+    document.querySelectorAll('a[href$="#waitlist"]').forEach(link => {
+      link.href = 'tel:2086508712';
+      link.textContent = 'Call Now';
+      if (link.getAttribute('class')?.includes('btn-secondary')) {
+        link.href = 'sms:2086508712';
+        link.textContent = 'Text Now';
+      }
+    });
+    document.getElementById('waitlist')?.remove();
+    if (contactPageTitle) {
+      document.title = 'Contact Backroad Storage | Availability';
+      if (!requestedType) contactView.pageTitle = 'Contact Backroad Storage';
+      contactView.pageIntro = 'Call or text 208-650-8712 to arrange your rental.';
+      if (!requestedType) contactView.statusMessage = getAvailabilityMessage();
+    }
+  }
+
   if (contactPageTitle) contactPageTitle.textContent = contactView.pageTitle;
   if (contactPageIntro) contactPageIntro.textContent = contactView.pageIntro;
   if (contactStatusHeading) contactStatusHeading.textContent = contactView.statusHeading;
